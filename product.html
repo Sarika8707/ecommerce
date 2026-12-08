@@ -3,29 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Details — Atelier Vera</title>
+  <title>Ensemble Details — Gurniwaz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
 </head>
 <body>
-  <div class="announcement-bar">
-    Complimentary Express Shipping on Orders Over $150
-    <span class="divider">•</span>
-    Use code <strong>WELCOME10</strong> for 10% off your first order
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <a href="index.html" class="brand-logo">Atelier Vera<span class="brand-dot"></span></a>
+      <a href="index.html" class="brand-logo">Gurniwaz<span class="brand-dot"></span></a>
       <nav class="nav-links" id="mainNavLinks" aria-label="Main navigation">
-        <a href="index.html#collection">Shop All</a>
-        <a href="index.html#lookbook">Lookbook</a>
-        <a href="index.html#story">Our Craft</a>
+        <a href="index.html#collection">All Collection</a>
+        <a href="index.html#lookbook">Trousseau</a>
+        <a href="index.html#story">Our Karigari</a>
         <a href="checkout.html">Checkout</a>
       </nav>
       <div class="header-actions">
@@ -44,40 +38,40 @@
       <span>/</span>
       <a href="index.html#collection" id="pdpBreadcrumbCat">Collection</a>
       <span>/</span>
-      <span id="pdpBreadcrumbName" style="color: var(--ink-primary);">Object</span>
+      <span id="pdpBreadcrumbName" style="color: var(--ink-primary);">Ensemble</span>
     </nav>
 
     <section class="pdp-grid">
       <div class="pdp-gallery">
         <div class="pdp-main-img">
-          <img id="pdpImage" src="assets/images/prod-ceramic-pour.svg" alt="Product photo">
+          <img id="pdpImage" src="assets/images/gurniwaz-velvet-suit.svg" alt="Gurniwaz couture photo">
         </div>
       </div>
 
       <div class="pdp-info">
-        <span class="eyebrow" id="pdpCategory">Home &amp; Living</span>
-        <h1 class="pdp-title" id="pdpTitle">Kyoto Stoneware Pour-Over Set</h1>
+        <span class="eyebrow" id="pdpCategory">Stitched</span>
+        <h1 class="pdp-title" id="pdpTitle">Asmaira Velvet Embroidered Suit</h1>
 
         <div class="pdp-price-row">
-          <span id="pdpPrice">$148</span>
+          <span id="pdpPrice">₹3,499</span>
           <span class="price-compare" id="pdpCompare"></span>
-          <span class="product-rating" style="font-size: 0.88rem; margin-left: auto;" id="pdpRating">★ 4.9 (184 reviews)</span>
+          <span class="product-rating" style="font-size: 0.88rem; margin-left: auto;" id="pdpRating">★ 4.9 (194 reviews)</span>
         </div>
 
         <div class="stock-pill">
           <span class="hero-pill-dot"></span>
-          In stock at studio — ships within 24 hours
+          Ready to dispatch — Free shipping on prepaid orders
         </div>
 
         <p id="pdpDesc" style="color: var(--ink-secondary); line-height: 1.7;"></p>
 
         <div class="variant-group">
-          <label>Finish / Color: <span id="pdpSelectedSwatchName" style="color: var(--ink-primary);"></span></label>
+          <label>Shade / Color: <span id="pdpSelectedSwatchName" style="color: var(--ink-primary);"></span></label>
           <div class="variant-pills" id="pdpSwatches"></div>
         </div>
 
         <div class="variant-group">
-          <label>Size / Edition</label>
+          <label>Size / Stitching</label>
           <div class="variant-pills" id="pdpSizes"></div>
         </div>
 
@@ -93,15 +87,15 @@
 
         <div class="accordion-list">
           <details class="accordion-item" open>
-            <summary>Materials &amp; Craftsmanship</summary>
+            <summary>Fabric &amp; Karigari</summary>
             <p id="pdpMaterials"></p>
           </details>
           <details class="accordion-item">
-            <summary>Dimensions &amp; Care</summary>
+            <summary>Measurements &amp; Care</summary>
             <p id="pdpDimensions"></p>
           </details>
           <details class="accordion-item">
-            <summary>Shipping &amp; 30-Day Returns</summary>
+            <summary>Shipping &amp; 7-Day Exchanges</summary>
             <p id="pdpShipping"></p>
           </details>
         </div>
@@ -111,7 +105,7 @@
     <section class="section-pad" style="border-top: 1px solid var(--border-light); padding-top: 56px;">
       <div class="section-header-row">
         <div>
-          <span class="eyebrow">Pair With</span>
+          <span class="eyebrow">Complete Your Wardrobe</span>
           <h2 class="section-heading">You May Also Like</h2>
         </div>
         <a href="index.html#collection" class="btn btn-secondary btn-sm">Back to Catalog</a>
@@ -122,11 +116,12 @@
 
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
-      <span>© 2026 Atelier Vera Studio. Proof-of-Concept Storefront.</span>
+      <span>© 2026 Gurniwaz Couture (gurniwaz.in). Client POC Storefront.</span>
       <select id="currencySelect" class="currency-select">
-        <option value="USD">USD ($)</option>
-        <option value="EUR">EUR (€)</option>
-        <option value="GBP">GBP (£)</option>
+        <option value="INR">India (INR ₹)</option>
+        <option value="USD">United States (USD $)</option>
+        <option value="GBP">United Kingdom (GBP £)</option>
+        <option value="AED">UAE (AED)</option>
       </select>
     </div>
   </footer>
@@ -145,18 +140,18 @@
     <div class="drawer-body" id="cartDrawerBody"></div>
     <div class="drawer-footer" id="cartDrawerFooter">
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="Promo code (try WELCOME10)">
+        <input type="text" id="promoInput" placeholder="Promo code (try GURNIWAZ10)">
         <button class="btn btn-secondary btn-sm" onclick="applyPromoCode()">Apply</button>
       </div>
-      <div class="summary-line"><span>Subtotal</span><span id="drawerSubtotal">$0</span></div>
-      <div class="summary-line" id="drawerDiscountRow" style="display:none; color: var(--accent-sage);"><span>Promo (WELCOME10)</span><span id="drawerDiscount">-$0</span></div>
-      <div class="summary-line"><span>Express Shipping</span><span id="drawerShipping">Free</span></div>
-      <div class="summary-line total"><span>Estimated Total</span><span id="drawerTotal">$0</span></div>
+      <div class="summary-line"><span>Subtotal</span><span id="drawerSubtotal">₹0</span></div>
+      <div class="summary-line" id="drawerDiscountRow" style="display:none; color: var(--accent-sage);"><span>Promo (10% Off)</span><span id="drawerDiscount">-₹0</span></div>
+      <div class="summary-line"><span>Prepaid Shipping</span><span id="drawerShipping">Free</span></div>
+      <div class="summary-line total"><span>Estimated Total</span><span id="drawerTotal">₹0</span></div>
       <a href="checkout.html" class="btn btn-primary btn-block">Proceed to Checkout</a>
     </div>
   </aside>
 
-  <script src="assets/js/store.js?v=2"></script>
+  <script src="assets/js/store.js?v=3"></script>
   <script>
     let pdpQty = 1;
     let pdpSwatch = '';
@@ -173,7 +168,7 @@
       const id = params.get('id') || CATALOG[0].id;
       activeProduct = CATALOG.find(p => p.id === id) || CATALOG[0];
 
-      document.title = `${activeProduct.name} — Atelier Vera`;
+      document.title = `${activeProduct.name} — Gurniwaz`;
       document.getElementById('pdpBreadcrumbCat').textContent = activeProduct.category;
       document.getElementById('pdpBreadcrumbName').textContent = activeProduct.name;
       document.getElementById('pdpImage').src = activeProduct.image;

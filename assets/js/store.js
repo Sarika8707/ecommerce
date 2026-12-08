@@ -1,212 +1,213 @@
 /* ==========================================================================
-   ATELIER VERA — Storefront Catalog, Cart & Interactive State
+   GURNIWAZ — Ethnic Couture & Designer Storefront State
    ========================================================================== */
 
 const CATALOG = [
   {
-    id: 'kyoto-pourover',
-    name: 'Kyoto Stoneware Pour-Over Set',
-    category: 'Home & Living',
-    price: 148,
-    compareAt: 175,
+    id: 'asmaira-velvet-suit',
+    name: 'Asmaira Velvet Embroidered Suit',
+    category: 'Stitched',
+    price: 3499,
+    compareAt: 4200,
     badge: 'Bestseller',
     badgeType: 'default',
     rating: 4.9,
-    reviews: 184,
-    image: 'assets/images/prod-ceramic-pour.svg',
+    reviews: 194,
+    image: 'assets/images/gurniwaz-velvet-suit.svg',
     swatches: [
-      { name: 'Warm Sand', hex: '#D6C7B3' },
-      { name: 'Slate Clay', hex: '#5D5A55' },
-      { name: 'Raw Terracotta', hex: '#B85D3B' }
+      { name: 'Royal Maroon', hex: '#7A1F2B' },
+      { name: 'Deep Emerald', hex: '#1F4D3E' },
+      { name: 'Midnight Plum', hex: '#4E2A4F' }
     ],
-    sizes: ['600ml Carafe', '900ml Carafe'],
-    description: 'Wheel-thrown in small batches from mineral-rich clay. Features spiral interior ribs for balanced extraction and a walnut-collar heat guard.',
-    materials: 'High-fired stoneware ceramic with raw unglazed foot, natural walnut collar, BPA-free lead-free satin glaze.',
-    dimensions: 'Height 21.5 cm × Diameter 12.2 cm • Dishwasher safe (remove walnut collar).',
-    shipping: 'Dispatches within 24 hours. Complimentary express delivery on orders over $150 and 30-day studio returns.'
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    description: 'Plush micro-velvet stitched 3-piece kurta set accented with antique gold zari neckline embroidery and a sheer organza scalloped dupatta.',
+    materials: '9000-grade micro-silk velvet kurta & trousers with pure tissue-organza zari-bordered dupatta.',
+    dimensions: 'Kurta length 45" • Bottom 38" • Dupatta 2.4m • Dry clean only.',
+    shipping: 'Free shipping on prepaid orders across India. Dispatches within 24 hours from our Ludhiana & Delhi studio.'
   },
   {
-    id: 'oslo-desk-lamp',
-    name: 'Oslo Architectural Brass Lamp',
-    category: 'Workspace',
-    price: 265,
-    compareAt: null,
+    id: 'noorani-phiran-potli',
+    name: 'Noorani Pakistani Phiran & Potli',
+    category: 'Pakistani Collection',
+    price: 3999,
+    compareAt: 4600,
     badge: 'New Arrival',
     badgeType: 'new',
     rating: 4.9,
-    reviews: 92,
-    image: 'assets/images/prod-desk-lamp.svg',
+    reviews: 128,
+    image: 'assets/images/gurniwaz-phiran-potli.svg',
     swatches: [
-      { name: 'Brushed Brass', hex: '#C8A164' },
-      { name: 'Matte Obsidian', hex: '#23211E' }
+      { name: 'Emerald Zari', hex: '#1F4D3E' },
+      { name: 'Wine Velvet', hex: '#6B1824' }
     ],
-    sizes: ['Standard (EU/US)', 'USB-C Cordless'],
-    description: 'Precision-spun brushed brass dome paired with a weighted cast-iron base. Stepless rotary dimmer casts warm 2700K directional task lighting.',
-    materials: 'Solid spun brass, powder-coated steel base, braided linen power cord (2.0m).',
-    dimensions: 'Height 44 cm × Shade Ø 26 cm • Integrated 8W warm LED (30,000 hr lifespan).',
-    shipping: 'Includes 2-year craft warranty and universal plug adapter.'
+    sizes: ['S', 'M', 'L', 'XL', 'Custom Fit'],
+    description: 'Relaxed Kashmiri-inspired Pakistani phiran silhouette with intricate resham and tilla work, paired with a complimentary matching embroidered potli bag.',
+    materials: 'Heavyweight viscose georgette with pure silk-cotton lining and hand-beaded potli pouch.',
+    dimensions: 'Relaxed festive drape • Kurta length 46" • Includes embroidered potli clutch.',
+    shipping: 'Complimentary prepaid express delivery + easy 7-day size exchange.'
   },
   {
-    id: 'cognac-leather-tote',
-    name: 'Bridle Leather Everyday Tote',
-    category: 'Apparel',
-    price: 320,
-    compareAt: 360,
-    badge: 'Limited',
-    badgeType: 'sale',
-    rating: 4.8,
-    reviews: 127,
-    image: 'assets/images/prod-leather-tote.svg',
-    swatches: [
-      { name: 'Cognac Tan', hex: '#9E522B' },
-      { name: 'Espresso', hex: '#3D271C' },
-      { name: 'Olive Hide', hex: '#4B5647' }
-    ],
-    sizes: ['14" Laptop Fit', '16" Atelier Large'],
-    description: 'Cut from full-grain vegetable-tanned Italian bridle leather that develops a rich amber patina over years of daily commute.',
-    materials: '100% full-grain Tuscan leather, solid sand-cast brass rivets, waxed linen stitching, unlined suede interior pocket.',
-    dimensions: '38 cm × 34 cm × 13 cm • Strap drop 26 cm • Weight 780 g.',
-    shipping: 'Includes organic cotton dust bag and complimentary leather care balm sample.'
-  },
-  {
-    id: 'merino-wool-throw',
-    name: 'Merino Herringbone Wool Throw',
-    category: 'Home & Living',
-    price: 185,
-    compareAt: null,
-    badge: null,
-    badgeType: 'default',
-    rating: 5.0,
-    reviews: 215,
-    image: 'assets/images/prod-wool-throw.svg',
-    swatches: [
-      { name: 'Oatmeal', hex: '#E3D9C9' },
-      { name: 'Warm Charcoal', hex: '#4A4743' },
-      { name: 'Sage Mist', hex: '#7A8D7D' }
-    ],
-    sizes: ['140 × 200 cm', '160 × 220 cm'],
-    description: 'Loom-woven in northern Portugal from ultra-fine extra-soft merino wool. Breathable warmth with hand-twisted fringe edges.',
-    materials: '100% RWS-certified extra-fine Merino wool (340 gsm).',
-    dimensions: '140 × 200 cm including 8 cm hand-knotted fringe.',
-    shipping: 'Ships plastic-free in recycled linen wrap.'
-  },
-  {
-    id: 'nori-wireless-speaker',
-    name: 'Nori Acoustic Wireless Speaker',
-    category: 'Workspace',
-    price: 295,
-    compareAt: 340,
-    badge: 'Save $45',
-    badgeType: 'sale',
-    rating: 4.8,
-    reviews: 76,
-    image: 'assets/images/prod-speaker.svg',
-    swatches: [
-      { name: 'Walnut & Oat', hex: '#765138' },
-      { name: 'Smoked Oak', hex: '#2F2C28' }
-    ],
-    sizes: ['Studio Mono', 'Stereo Pair'],
-    description: 'Warm, room-filling acoustic clarity housed in sustainably harvested American walnut and Danish woven textile.',
-    materials: 'FSC-certified solid walnut plinth, Kvadrat-inspired acoustic weave, CNC-machined aluminum rotary dial.',
-    dimensions: '22 cm × 21 cm × 11 cm • 18-hour battery life • Bluetooth 5.3 + AirPlay 2.',
-    shipping: '2-year electronics warranty + free express courier delivery.'
-  },
-  {
-    id: 'european-linen-overshirt',
-    name: 'European Linen Chore Overshirt',
-    category: 'Apparel',
-    price: 168,
-    compareAt: null,
-    badge: 'New Arrival',
-    badgeType: 'new',
-    rating: 4.9,
-    reviews: 64,
-    image: 'assets/images/prod-linen-shirt.svg',
-    swatches: [
-      { name: 'Sage Olive', hex: '#586C5C' },
-      { name: 'Undyed Flax', hex: '#D8CEBE' },
-      { name: 'Deep Navy', hex: '#283340' }
-    ],
-    sizes: ['S', 'M', 'L', 'XL'],
-    description: 'Relaxed architectural silhouette garment-washed for effortless softness from day one. Finished with genuine horn buttons.',
-    materials: '100% Normandy flax linen (220 gsm heavyweight weave), natural horn buttons.',
-    dimensions: 'True-to-size relaxed fit • Model is 182 cm wearing size M.',
-    shipping: 'Free size exchanges within 30 days.'
-  },
-  {
-    id: 'atelier-field-watch',
-    name: 'Atelier 38mm Field Dress Watch',
-    category: 'Apparel',
-    price: 390,
+    id: 'meher-crepe-anarkali',
+    name: 'Meher Pure Crepe Anarkali',
+    category: 'Stitched',
+    price: 4499,
     compareAt: null,
     badge: 'Signature',
     badgeType: 'default',
-    rating: 4.9,
-    reviews: 109,
-    image: 'assets/images/prod-watch.svg',
+    rating: 5.0,
+    reviews: 162,
+    image: 'assets/images/gurniwaz-anarkali.svg',
     swatches: [
-      { name: 'Cream / Saddle', hex: '#C07A4B' },
-      { name: 'Charcoal / Black', hex: '#22211F' }
+      { name: 'Peacock Slate', hex: '#2B4C65' },
+      { name: 'Sindoor Maroon', hex: '#7A1F2B' },
+      { name: 'Champagne Gold', hex: '#C49A45' }
     ],
-    sizes: ['38mm Case', '40mm Case'],
-    description: 'Minimalist three-hand dress timepiece featuring a sapphire crystal face, Swiss Ronda movement, and quick-release vegetable-tanned strap.',
-    materials: '316L brushed stainless steel, domed sapphire crystal, Italian saddle leather.',
-    dimensions: '38 mm case × 7.8 mm slim profile • 5 ATM water resistance.',
-    shipping: 'Presented in a walnut collector box with 2-year movement warranty.'
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    description: 'Graceful 16-kali flared Anarkali tailored in fluid pure crepe silk, finished with antique gotta-patti hem detailing and an airy organza dupatta.',
+    materials: '100% pure viscose crepe with breathable mulmul lining and hand-finished zari lace.',
+    dimensions: 'Floor-skimming 52" flare • Model is 5\'6" wearing size S.',
+    shipping: 'Ready to ship in 24 hours with bespoke protective garment sleeve.'
   },
   {
-    id: 'cedar-hinoki-candle',
-    name: 'Cedar & Hinoki Amber Candle',
-    category: 'Home & Living',
-    price: 54,
-    compareAt: null,
-    badge: null,
-    badgeType: 'default',
-    rating: 4.9,
-    reviews: 312,
-    image: 'assets/images/prod-candle.svg',
+    id: 'aarina-kaftan-coord',
+    name: 'Aarina Woolen Kaftaan Co-ord Set',
+    category: 'Co-ord Sets',
+    price: 3299,
+    compareAt: 3750,
+    badge: 'Winter Edit',
+    badgeType: 'sale',
+    rating: 4.8,
+    reviews: 89,
+    image: 'assets/images/gurniwaz-kaftan-coord.svg',
     swatches: [
-      { name: 'Cedar & Hinoki', hex: '#9A5424' },
-      { name: 'Fig & Vetiver', hex: '#4B5B4A' }
+      { name: 'Rust Terracotta', hex: '#9E522B' },
+      { name: 'Charcoal Black', hex: '#262322' },
+      { name: 'Olive Moss', hex: '#4B5E4D' }
     ],
-    sizes: ['260g (55hr)', '500g Double Wick'],
-    description: 'Hand-poured soy and coconut wax infused with Japanese hinoki cypress, Atlas cedarwood, and dry white vetiver.',
-    materials: '100% botanical soy-coconut wax, unbleached cotton wick, reusable amber apothecary glass & brass lid.',
-    dimensions: '260 g / 9.2 oz • ~55 hours clean burn time.',
-    shipping: 'Dispatches same day on orders placed before 2 PM.'
+    sizes: ['S/M', 'L/XL', 'XXL'],
+    description: 'Effortless winter-luxe kaftan tunic paired with straight tailored trousers. Crafted in soft woven wool-blend jacquard with gold border trim.',
+    materials: 'Fine brushed pashmina-wool blend (warm, non-itch soft handfeel).',
+    dimensions: 'Free-flowing kaftan upper • Elasticated comfort-waist trousers (39").',
+    shipping: 'Free prepaid shipping across India & worldwide express DHL available.'
+  },
+  {
+    id: 'zoya-knitted-suit',
+    name: 'Zoya Knitted Winter Fabric Suit',
+    category: 'Unstitched Suits',
+    price: 4299,
+    compareAt: 4899,
+    badge: 'Save ₹600',
+    badgeType: 'sale',
+    rating: 4.9,
+    reviews: 141,
+    image: 'assets/images/gurniwaz-knitted-suit.svg',
+    swatches: [
+      { name: 'Mulberry Plum', hex: '#634257' },
+      { name: 'Warm Sand', hex: '#C9B396' }
+    ],
+    sizes: ['Unstitched 3-Piece (5m)'],
+    description: 'Premium unstitched 3-piece winter knitted jacquard suit fabric complete with woven zari border shawl and matching warm bottom fabric.',
+    materials: 'Heavyweight winter knitted wool-silk jacquard (Shirt 2.5m, Bottom 2.5m, Shawl 2.3m).',
+    dimensions: 'Generous unstitched yardage suitable for tailoring up to 4XL.',
+    shipping: 'Ships in Gurniwaz signature keepsake box within 24 hours.'
+  },
+  {
+    id: 'ruhani-cotton-chikankari',
+    name: 'Ruhani Cotton Chikankari Suit',
+    category: 'Unstitched Suits',
+    price: 2799,
+    compareAt: null,
+    badge: 'New Arrival',
+    badgeType: 'new',
+    rating: 4.9,
+    reviews: 218,
+    image: 'assets/images/gurniwaz-cotton-suit.svg',
+    swatches: [
+      { name: 'Sage Mist', hex: '#6E8574' },
+      { name: 'Ivory Cream', hex: '#EAE2D4' },
+      { name: 'Dusty Rose', hex: '#B98386' }
+    ],
+    sizes: ['Unstitched 3-Piece', 'Stitched (S–XL)'],
+    description: 'Breathable heritage Lucknowi-inspired floral chikankari on pure mulmul cotton with a featherlight Kota Doria embroidered dupatta.',
+    materials: '100% combed pure cotton kurta & salwar, hand-finished Kota Doria dupatta.',
+    dimensions: 'Kurta 2.5m • Bottom 2.5m • Dupatta 2.35m.',
+    shipping: 'Complimentary cotton storage pouch included.'
+  },
+  {
+    id: 'saira-velvet-dress',
+    name: 'Saira Velvet Dress with Handbag',
+    category: 'Stitched',
+    price: 3199,
+    compareAt: null,
+    badge: 'Party Edit',
+    badgeType: 'default',
+    rating: 4.8,
+    reviews: 74,
+    image: 'assets/images/gurniwaz-velvet-dress.svg',
+    swatches: [
+      { name: 'Aubergine Plum', hex: '#4E2A4F' },
+      { name: 'Crimson Wine', hex: '#7A1F2B' }
+    ],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    description: 'Contemporary Indo-western belted velvet midi dress sculpted with a zari waist belt and accompanied by a matching structured velvet handbag.',
+    materials: 'Stretch silk-velvet shell, soft satin inner lining, brass-clasp structured mini handbag.',
+    dimensions: 'Dress length 46" • Bag 20 cm × 15 cm.',
+    shipping: 'Includes complimentary matching velvet evening handbag.'
+  },
+  {
+    id: 'hoor-bridal-organza',
+    name: 'Hoor Semi-Stitched Bridal Organza',
+    category: 'Unstitched Suits',
+    price: 4899,
+    compareAt: 5600,
+    badge: 'Trousseau',
+    badgeType: 'sale',
+    rating: 5.0,
+    reviews: 103,
+    image: 'assets/images/gurniwaz-organza-suit.svg',
+    swatches: [
+      { name: 'Sindoor Rust', hex: '#B85D43' },
+      { name: 'Rani Pink', hex: '#9E2A5B' }
+    ],
+    sizes: ['Semi-Stitched (Up to 46" Bust)'],
+    description: 'Opulent semi-stitched festive organza ensemble hand-embellished with scalloped gotta-patti, mirror accents, satin inner, and potli.',
+    materials: 'Pure silk-organza kurta, pure shantoon bottom & lining, scalloped embroidered dupatta.',
+    dimensions: 'Pre-embroidered bodice & flared panels ready for final custom tailoring.',
+    shipping: 'Priority insured courier delivery included.'
   }
 ];
 
 const CURRENCIES = {
-  USD: { symbol: '$', rate: 1 },
-  EUR: { symbol: '€', rate: 0.92 },
-  GBP: { symbol: '£', rate: 0.79 }
+  INR: { symbol: '₹', rate: 1 },
+  USD: { symbol: '$', rate: 0.012 },
+  GBP: { symbol: '£', rate: 0.0095 },
+  AED: { symbol: 'AED ', rate: 0.044 }
 };
 
-const FREE_SHIPPING_THRESHOLD = 150;
+const FREE_SHIPPING_THRESHOLD = 2999;
 
 const StoreState = {
-  cart: JSON.parse(localStorage.getItem('atelier_vera_cart') || '[]'),
-  wishlist: JSON.parse(localStorage.getItem('atelier_vera_wishlist') || '[]'),
-  currency: localStorage.getItem('atelier_vera_currency') || 'USD',
-  promo: localStorage.getItem('atelier_vera_promo') || '',
+  cart: JSON.parse(localStorage.getItem('gurniwaz_cart') || '[]'),
+  wishlist: JSON.parse(localStorage.getItem('gurniwaz_wishlist') || '[]'),
+  currency: localStorage.getItem('gurniwaz_currency') || 'INR',
+  promo: localStorage.getItem('gurniwaz_promo') || '',
   activeCategory: 'All',
   sortBy: 'featured',
   searchQuery: ''
 };
 
-// Pre-seed 1 signature item if user visits for the very first time so cart preview looks inviting (optional: keep empty or seeded? Let's keep it clean or let user add, actually 1 click adds instantly!)
 function saveState() {
-  localStorage.setItem('atelier_vera_cart', JSON.stringify(StoreState.cart));
-  localStorage.setItem('atelier_vera_wishlist', JSON.stringify(StoreState.wishlist));
-  localStorage.setItem('atelier_vera_currency', StoreState.currency);
-  localStorage.setItem('atelier_vera_promo', StoreState.promo);
+  localStorage.setItem('gurniwaz_cart', JSON.stringify(StoreState.cart));
+  localStorage.setItem('gurniwaz_wishlist', JSON.stringify(StoreState.wishlist));
+  localStorage.setItem('gurniwaz_currency', StoreState.currency);
+  localStorage.setItem('gurniwaz_promo', StoreState.promo);
 }
 
-function formatPrice(usdAmount) {
-  const cfg = CURRENCIES[StoreState.currency] || CURRENCIES.USD;
-  const converted = Math.round(usdAmount * cfg.rate);
-  return `${cfg.symbol}${converted.toLocaleString()}`;
+function formatPrice(inrAmount) {
+  const cfg = CURRENCIES[StoreState.currency] || CURRENCIES.INR;
+  const converted = Math.round(inrAmount * cfg.rate);
+  const locale = StoreState.currency === 'INR' ? 'en-IN' : 'en-US';
+  return `${cfg.symbol}${converted.toLocaleString(locale)}`;
 }
 
 function showToast(message) {
@@ -274,10 +275,10 @@ function toggleWishlist(productId) {
   const prod = CATALOG.find(p => p.id === productId);
   if (idx >= 0) {
     StoreState.wishlist.splice(idx, 1);
-    showToast(`Removed "${prod?.name || 'item'}" from saved`);
+    showToast(`Removed "${prod?.name || 'article'}" from saved`);
   } else {
     StoreState.wishlist.push(productId);
-    showToast(`Saved "${prod?.name || 'item'}" to wishlist`);
+    showToast(`Saved "${prod?.name || 'article'}" to wishlist`);
   }
   saveState();
   updateBadges();
@@ -286,9 +287,10 @@ function toggleWishlist(productId) {
 
 function getCartTotals() {
   const subtotal = StoreState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const discount = StoreState.promo.toUpperCase() === 'WELCOME10' ? Math.round(subtotal * 0.1) : 0;
+  const code = StoreState.promo.toUpperCase();
+  const discount = (code === 'GURNIWAZ10' || code === 'WELCOME10') ? Math.round(subtotal * 0.1) : 0;
   const afterDiscount = Math.max(0, subtotal - discount);
-  const shipping = afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : 14;
+  const shipping = afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : 149;
   return { subtotal, discount, shipping, total: afterDiscount + shipping };
 }
 
@@ -325,12 +327,12 @@ function renderCartDrawer() {
 
   if (meterText && meterFill) {
     if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-      meterText.innerHTML = '<strong>Complimentary Express Shipping</strong> unlocked!';
+      meterText.innerHTML = '<strong>Free Prepaid Express Shipping</strong> unlocked!';
       meterFill.style.width = '100%';
     } else {
       const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
       const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
-      meterText.innerHTML = `Add <strong>${formatPrice(remaining)}</strong> more for complimentary express shipping`;
+      meterText.innerHTML = `Add <strong>${formatPrice(remaining)}</strong> more for free prepaid express shipping`;
       meterFill.style.width = `${pct}%`;
     }
   }
@@ -339,7 +341,7 @@ function renderCartDrawer() {
     body.innerHTML = `
       <div class="cart-empty">
         <h4>Your bag is empty</h4>
-        <p>Explore our small-batch ceramics, workspace lighting, and European linen essentials.</p>
+        <p>Explore our stitched velvet suits, Pakistani phirans, Anarkalis, and unstitched festive ensembles.</p>
       </div>
     `;
     footer.style.display = 'none';
@@ -386,18 +388,18 @@ function applyPromoCode() {
   const input = document.getElementById('promoInput');
   if (!input) return;
   const code = input.value.trim().toUpperCase();
-  if (code === 'WELCOME10') {
-    StoreState.promo = 'WELCOME10';
+  if (code === 'GURNIWAZ10' || code === 'WELCOME10') {
+    StoreState.promo = code;
     saveState();
     renderCartDrawer();
     if (typeof renderCheckoutSummary === 'function') renderCheckoutSummary();
-    showToast('Promo code WELCOME10 applied (10% off)');
+    showToast(`Promo code ${code} applied (10% off)`);
   } else if (!code) {
     StoreState.promo = '';
     saveState();
     renderCartDrawer();
   } else {
-    showToast('Try code WELCOME10 for 10% off');
+    showToast('Try code GURNIWAZ10 for 10% off');
   }
 }
 
@@ -430,8 +432,8 @@ function renderCatalog() {
   if (items.length === 0) {
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align:center; padding: 48px 16px; color: var(--ink-muted);">
-        <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--ink-primary); margin-bottom: 8px;">No matching objects found</h3>
-        <p>Try clearing your search or switching back to All Objects.</p>
+        <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--ink-primary); margin-bottom: 8px;">No matching ensembles found</h3>
+        <p>Try clearing your search or switching back to All Collections.</p>
       </div>
     `;
     return;
@@ -545,11 +547,11 @@ function closeQuickView() {
   document.getElementById('quickViewModal')?.classList.remove('open');
 }
 
-function addMorningBundle() {
-  addToCart('kyoto-pourover', 'Warm Sand • 600ml Carafe', 1, false);
-  addToCart('merino-wool-throw', 'Oatmeal • 140 × 200 cm', 1, false);
-  addToCart('cedar-hinoki-candle', 'Cedar & Hinoki • 260g (55hr)', 1, true);
-  showToast('Added Morning Ritual 3-Piece Bundle to bag!');
+function addTrousseauBundle() {
+  addToCart('asmaira-velvet-suit', 'Royal Maroon • M', 1, false);
+  addToCart('noorani-phiran-potli', 'Emerald Zari • M', 1, false);
+  addToCart('hoor-bridal-organza', 'Sindoor Rust • Semi-Stitched (Up to 46" Bust)', 1, true);
+  showToast('Added Festive Trousseau 3-Piece Edit to bag!');
 }
 
 /* ==========================================================================
@@ -643,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('newsletterEmail');
     const feedback = document.getElementById('newsletterFeedback');
     if (emailInput && feedback) {
-      feedback.textContent = `Welcome to the Studio Journal — your 10% code WELCOME10 has been sent to ${emailInput.value}.`;
+      feedback.textContent = `Welcome to Gurniwaz — your 10% privilege code GURNIWAZ10 has been sent to ${emailInput.value}.`;
       emailInput.value = '';
     }
   });
