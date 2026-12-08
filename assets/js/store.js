@@ -565,11 +565,41 @@ document.addEventListener('DOMContentLoaded', () => {
     if (header) header.classList.toggle('scrolled', window.scrollY > 12);
   });
 
-  // Mobile Nav Toggle
+  // Mobile Nav Toggle & Auto-Close
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const navLinks = document.getElementById('mainNavLinks');
-  mobileBtn?.addEventListener('click', () => {
-    navLinks?.classList.toggle('mobile-open');
+  const MENU_OPEN_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  const MENU_CLOSED_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+
+  function setMobileMenu(isOpen) {
+    if (!navLinks || !mobileBtn) return;
+    navLinks.classList.toggle('mobile-open', isOpen);
+    mobileBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileBtn.innerHTML = isOpen ? MENU_OPEN_ICON : MENU_CLOSED_ICON;
+  }
+
+  mobileBtn?.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = !navLinks?.classList.contains('mobile-open');
+    setMobileMenu(isOpen);
+  });
+
+  navLinks?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  document.addEventListener('click', e => {
+    if (navLinks?.classList.contains('mobile-open') && header && !header.contains(e.target)) {
+      setMobileMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      setMobileMenu(false);
+      closeCartDrawer();
+      closeQuickView();
+    }
   });
 
   // Search Toggle

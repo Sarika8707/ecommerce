@@ -238,7 +238,7 @@ ul {
   align-items: center;
   justify-content: space-between;
   height: 76px;
-  gap: 24px;
+  gap: 20px;
 }
 
 .brand-logo {
@@ -251,6 +251,7 @@ ul {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-logo .brand-dot {
@@ -265,7 +266,7 @@ ul {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
 }
 
 .nav-links a {
@@ -273,6 +274,7 @@ ul {
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink-secondary);
+  white-space: nowrap;
   transition: color var(--transition-fast);
 }
 
@@ -401,6 +403,7 @@ ul {
 
 .search-input-wrap {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -411,6 +414,7 @@ ul {
 
 .search-input-wrap input {
   width: 100%;
+  min-width: 0;
   border: none;
   background: transparent;
   outline: none;
@@ -1897,6 +1901,12 @@ ul {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 20px;
+  }
+}
+
 @media (max-width: 1080px) {
   .products-grid,
   .categories-grid {
@@ -1917,30 +1927,58 @@ ul {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .header-inner {
+    height: 68px;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    margin-right: auto;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 100%;
     left: 0;
     right: 0;
-    background-color: var(--bg-surface);
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 20px 24px;
-    gap: 16px;
+    align-items: stretch;
+    padding: 8px 24px 20px;
+    gap: 0;
     border-bottom: 1px solid var(--border-light);
     box-shadow: var(--shadow-md);
+    z-index: 95;
   }
 
   .nav-links.mobile-open {
     display: flex;
   }
 
+  .nav-links a {
+    padding: 13px 0;
+    font-size: 0.98rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .nav-links a:last-child {
+    border-bottom: none;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
   .mobile-menu-btn {
     display: inline-flex;
   }
+}
 
+@media (max-width: 768px) {
   .reviews-grid {
     grid-template-columns: 1fr;
   }
@@ -1971,6 +2009,42 @@ ul {
 }
 
 @media (max-width: 520px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    height: 62px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    font-size: 1.22rem;
+    letter-spacing: 0.06em;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cart-trigger {
+    padding: 7px 11px;
+    gap: 6px;
+  }
+
+  .cart-trigger-label {
+    display: none;
+  }
+
+  .nav-links {
+    padding: 6px 16px 18px;
+  }
+
   .products-grid,
   .categories-grid,
   .trust-grid,
