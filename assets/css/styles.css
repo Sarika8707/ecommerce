@@ -59,6 +59,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -66,7 +68,8 @@ body {
   background-color: var(--bg-page);
   color: var(--ink-primary);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img {
@@ -440,6 +443,7 @@ ul {
   flex-direction: column;
   align-items: flex-start;
   gap: 22px;
+  min-width: 0;
 }
 
 .hero-pill {
@@ -516,6 +520,7 @@ ul {
 
 .hero-visual {
   position: relative;
+  min-width: 0;
 }
 
 .hero-image-frame {
@@ -542,6 +547,7 @@ ul {
   position: absolute;
   left: 24px;
   bottom: 24px;
+  z-index: 3;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1011,12 +1017,17 @@ ul {
   border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 5 / 4;
+  min-width: 0;
 }
 
 .story-image-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.story-content {
+  min-width: 0;
 }
 
 .story-content .section-heading {
@@ -1074,6 +1085,10 @@ ul {
   gap: 44px;
   align-items: center;
   box-shadow: var(--shadow-sm);
+}
+
+.lookbook-box > * {
+  min-width: 0;
 }
 
 .lookbook-items {
@@ -1993,6 +2008,7 @@ ul {
     position: static;
     margin-top: 14px;
     max-width: 100%;
+    border-color: var(--border-light);
   }
 
   .newsletter-card {
