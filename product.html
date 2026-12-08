@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Atelier Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    Complimentary Express Shipping on Orders Over $150
+    <span class="divider">•</span>
+    Use code <strong>WELCOME10</strong> for 10% off your first order
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">Atelier Vera<span class="brand-dot"></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#collection">Shop All</a>
+        <a href="index.html#lookbook">Lookbook</a>
+        <a href="index.html#story">Our Craft</a>
+        <a href="checkout.html">Checkout</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-trigger" onclick="openCartDrawer()" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="cart-trigger-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="index.html#collection" id="pdpBreadcrumbCat">Collection</a>
+      <span>/</span>
+      <span id="pdpBreadcrumbName" style="color: var(--ink-primary);">Object</span>
+    </nav>
+
+    <section class="pdp-grid">
+      <div class="pdp-gallery">
+        <div class="pdp-main-img">
+          <img id="pdpImage" src="assets/images/prod-ceramic-pour.svg" alt="Product photo">
+        </div>
+      </div>
+
+      <div class="pdp-info">
+        <span class="eyebrow" id="pdpCategory">Home &amp; Living</span>
+        <h1 class="pdp-title" id="pdpTitle">Kyoto Stoneware Pour-Over Set</h1>
+
+        <div class="pdp-price-row">
+          <span id="pdpPrice">$148</span>
+          <span class="price-compare" id="pdpCompare"></span>
+          <span class="product-rating" style="font-size: 0.88rem; margin-left: auto;" id="pdpRating">★ 4.9 (184 reviews)</span>
+        </div>
+
+        <div class="stock-pill">
+          <span class="hero-pill-dot"></span>
+          In stock at studio — ships within 24 hours
+        </div>
+
+        <p id="pdpDesc" style="color: var(--ink-secondary); line-height: 1.7;"></p>
+
+        <div class="variant-group">
+          <label>Finish / Color: <span id="pdpSelectedSwatchName" style="color: var(--ink-primary);"></span></label>
+          <div class="variant-pills" id="pdpSwatches"></div>
+        </div>
+
+        <div class="variant-group">
+          <label>Size / Edition</label>
+          <div class="variant-pills" id="pdpSizes"></div>
+        </div>
+
+        <div class="pdp-actions">
+          <div class="qty-stepper" style="height: 48px; padding: 0 6px;">
+            <button type="button" onclick="changePdpQty(-1)" aria-label="Decrease quantity">−</button>
+            <span id="pdpQtyValue">1</span>
+            <button type="button" onclick="changePdpQty(1)" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="pdpAddBtn">Add to Bag</button>
+          <button type="button" class="btn btn-accent" id="pdpBuyNowBtn">Buy Now</button>
+        </div>
+
+        <div class="accordion-list">
+          <details class="accordion-item" open>
+            <summary>Materials &amp; Craftsmanship</summary>
+            <p id="pdpMaterials"></p>
+          </details>
+          <details class="accordion-item">
+            <summary>Dimensions &amp; Care</summary>
+            <p id="pdpDimensions"></p>
+          </details>
+          <details class="accordion-item">
+            <summary>Shipping &amp; 30-Day Returns</summary>
+            <p id="pdpShipping"></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="border-top: 1px solid var(--border-light); padding-top: 56px;">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">Pair With</span>
+          <h2 class="section-heading">You May Also Like</h2>
+        </div>
+        <a href="index.html#collection" class="btn btn-secondary btn-sm">Back to Catalog</a>
+      </div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>© 2026 Atelier Vera Studio. Proof-of-Concept Storefront.</span>
+      <select id="currencySelect" class="currency-select">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+      </select>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop" onclick="closeCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-header">
+      <h3>Your Shopping Bag</h3>
+      <button class="icon-btn" onclick="closeCartDrawer()" aria-label="Close bag">✕</button>
+    </div>
+    <div class="shipping-meter">
+      <div id="shippingMeterText"></div>
+      <div class="shipping-bar-track"><div class="shipping-bar-fill" id="shippingBarFill"></div></div>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-footer" id="cartDrawerFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try WELCOME10)">
+        <button class="btn btn-secondary btn-sm" onclick="applyPromoCode()">Apply</button>
+      </div>
+      <div class="summary-line"><span>Subtotal</span><span id="drawerSubtotal">$0</span></div>
+      <div class="summary-line" id="drawerDiscountRow" style="display:none; color: var(--accent-sage);"><span>Promo (WELCOME10)</span><span id="drawerDiscount">-$0</span></div>
+      <div class="summary-line"><span>Express Shipping</span><span id="drawerShipping">Free</span></div>
+      <div class="summary-line total"><span>Estimated Total</span><span id="drawerTotal">$0</span></div>
+      <a href="checkout.html" class="btn btn-primary btn-block">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    let pdpQty = 1;
+    let pdpSwatch = '';
+    let pdpSize = '';
+    let activeProduct = null;
+
+    function changePdpQty(delta) {
+      pdpQty = Math.max(1, pdpQty + delta);
+      document.getElementById('pdpQtyValue').textContent = pdpQty;
+    }
+
+    function hydrateProductPage() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || CATALOG[0].id;
+      activeProduct = CATALOG.find(p => p.id === id) || CATALOG[0];
+
+      document.title = `${activeProduct.name} — Atelier Vera`;
+      document.getElementById('pdpBreadcrumbCat').textContent = activeProduct.category;
+      document.getElementById('pdpBreadcrumbName').textContent = activeProduct.name;
+      document.getElementById('pdpImage').src = activeProduct.image;
+      document.getElementById('pdpImage').alt = activeProduct.name;
+      document.getElementById('pdpCategory').textContent = activeProduct.category;
+      document.getElementById('pdpTitle').textContent = activeProduct.name;
+      document.getElementById('pdpPrice').textContent = formatPrice(activeProduct.price);
+      document.getElementById('pdpCompare').textContent = activeProduct.compareAt ? formatPrice(activeProduct.compareAt) : '';
+      document.getElementById('pdpRating').textContent = `★ ${activeProduct.rating} (${activeProduct.reviews} reviews)`;
+      document.getElementById('pdpDesc').textContent = activeProduct.description;
+      document.getElementById('pdpMaterials').textContent = activeProduct.materials;
+      document.getElementById('pdpDimensions').textContent = activeProduct.dimensions;
+      document.getElementById('pdpShipping').textContent = activeProduct.shipping;
+
+      pdpSwatch = activeProduct.swatches[0].name;
+      pdpSize = activeProduct.sizes[0];
+      document.getElementById('pdpSelectedSwatchName').textContent = pdpSwatch;
+
+      const swWrap = document.getElementById('pdpSwatches');
+      swWrap.innerHTML = activeProduct.swatches.map((s, i) => `
+        <button type="button" class="variant-pill ${i === 0 ? 'active' : ''}">${s.name}</button>
+      `).join('');
+      swWrap.querySelectorAll('button').forEach((btn, i) => {
+        btn.onclick = () => {
+          swWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          pdpSwatch = activeProduct.swatches[i].name;
+          document.getElementById('pdpSelectedSwatchName').textContent = pdpSwatch;
+        };
+      });
+
+      const szWrap = document.getElementById('pdpSizes');
+      szWrap.innerHTML = activeProduct.sizes.map((sz, i) => `
+        <button type="button" class="variant-pill ${i === 0 ? 'active' : ''}">${sz}</button>
+      `).join('');
+      szWrap.querySelectorAll('button').forEach((btn, i) => {
+        btn.onclick = () => {
+          szWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          pdpSize = activeProduct.sizes[i];
+        };
+      });
+
+      document.getElementById('pdpAddBtn').onclick = () => {
+        addToCart(activeProduct.id, `${pdpSwatch} • ${pdpSize}`, pdpQty, true);
+      };
+      document.getElementById('pdpBuyNowBtn').onclick = () => {
+        addToCart(activeProduct.id, `${pdpSwatch} • ${pdpSize}`, pdpQty, false);
+        window.location.href = 'checkout.html';
+      };
+
+      const related = CATALOG.filter(p => p.id !== activeProduct.id).slice(0, 4);
+      document.getElementById('relatedGrid').innerHTML = related.map(prod => `
+        <article class="product-card">
+          <div class="product-media">
+            <a href="product.html?id=${prod.id}">
+              <img src="${prod.image}" alt="${prod.name}">
+            </a>
+            <div class="product-hover-actions">
+              <button class="quick-add-btn" onclick="addToCart('${prod.id}')">+ Quick Add</button>
+            </div>
+          </div>
+          <div class="product-meta">
+            <span>${prod.category}</span>
+            <span class="product-rating">★ ${prod.rating}</span>
+          </div>
+          <a href="product.html?id=${prod.id}" class="product-title">${prod.name}</a>
+          <div class="product-price"><span>${formatPrice(prod.price)}</span></div>
+        </article>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', hydrateProductPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Atelier Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">Atelier Vera<span class="brand-dot"></span></a>
+      <a href="index.html#collection" class="btn btn-secondary btn-sm">← Continue Shopping</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="checkout-layout" id="checkoutMain">
+      <!-- Shipping & Payment Form -->
+      <section class="checkout-panel">
+        <span class="eyebrow">Express Studio Checkout</span>
+        <h2 style="margin-top: 6px;">Shipping &amp; Payment</h2>
+
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="email">Contact Email</label>
+              <input type="email" id="email" required placeholder="alex.morgan@example.com">
+            </div>
+            <div class="form-field">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" required placeholder="Alex">
+            </div>
+            <div class="form-field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" required placeholder="Morgan">
+            </div>
+            <div class="form-field full">
+              <label for="address">Street Address</label>
+              <input type="text" id="address" required placeholder="420 Mercer Street, Apt 5B">
+            </div>
+            <div class="form-field">
+              <label for="city">City</label>
+              <input type="text" id="city" required placeholder="New York">
+            </div>
+            <div class="form-field">
+              <label for="postal">Postal / ZIP Code</label>
+              <input type="text" id="postal" required placeholder="10013">
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-top: 28px;">Delivery Method</h3>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <span><input type="radio" name="delivery" value="express" checked> Express Carbon-Neutral Courier (1–2 Days)</span>
+              <strong id="expressCostLabel">Free</strong>
+            </label>
+            <label class="radio-card">
+              <span><input type="radio" name="delivery" value="standard"> Standard Studio Parcel (3–5 Days)</span>
+              <strong>Free</strong>
+            </label>
+          </div>
+
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-top: 16px;">Payment (Demo Mode)</h3>
+          <div class="form-grid" style="margin-top: 12px;">
+            <div class="form-field full">
+              <label for="cardNum">Card Number</label>
+              <input type="text" id="cardNum" value="4242 •••• •••• 4242" required>
+            </div>
+            <div class="form-field">
+              <label for="expiry">Expiry</label>
+              <input type="text" id="expiry" value="08 / 29" required>
+            </div>
+            <div class="form-field">
+              <label for="cvc">CVC</label>
+              <input type="text" id="cvc" value="842" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 24px;">
+            Place Order
+          </button>
+          <p style="font-size: 0.78rem; color: var(--ink-muted); text-align: center; margin-top: 12px;">
+            Demo Proof-of-Concept checkout — no real payment is processed.
+          </p>
+        </form>
+      </section>
+
+      <!-- Order Summary -->
+      <aside class="checkout-panel" style="background-color: var(--bg-muted);">
+        <h2>Order Summary</h2>
+        <div id="checkoutItems" style="display:flex; flex-direction:column; gap: 14px; margin-bottom: 20px;"></div>
+
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code (WELCOME10)">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="applyPromoCode()">Apply</button>
+        </div>
+
+        <div class="summary-line"><span>Subtotal</span><span id="coSubtotal">$0</span></div>
+        <div class="summary-line" id="coDiscountRow" style="display:none; color: var(--accent-sage);"><span>Promo (WELCOME10)</span><span id="coDiscount">-$0</span></div>
+        <div class="summary-line"><span>Shipping</span><span id="coShipping">Free</span></div>
+        <div class="summary-line"><span>Estimated Tax</span><span id="coTax">$0</span></div>
+        <div class="summary-line total" style="border-top: 1px solid var(--border-medium); padding-top: 12px;">
+          <span>Total</span>
+          <span id="coTotal">$0</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Order Confirmation Screen (hidden until submit) -->
+    <section class="checkout-panel order-confirmed-box" id="orderConfirmedBox" style="display:none; max-width: 680px; margin: 48px auto;">
+      <div class="order-check-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="eyebrow">Order Confirmed</span>
+      <h1 class="section-heading" style="margin: 10px 0 12px;">Thank you, <span id="confirmName">Alex</span>.</h1>
+      <p style="color: var(--ink-secondary); max-width: 460px; margin: 0 auto 24px;">
+        Your studio order <strong id="confirmOrderId">#AV-84920</strong> has been scheduled for plastic-free dispatch. A confirmation summary has been sent to <strong id="confirmEmail"></strong>.
+      </p>
+      <a href="index.html" class="btn btn-primary">Return to Storefront</a>
+    </section>
+  </main>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    function renderCheckoutSummary() {
+      const container = document.getElementById('checkoutItems');
+      if (!container) return;
+
+      if (StoreState.cart.length === 0) {
+        container.innerHTML = `
+          <div style="padding: 18px; background: var(--bg-surface); border-radius: var(--radius-md); text-align:center;">
+            <p style="color: var(--ink-muted); margin-bottom: 12px;">Your bag is currently empty.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addToCart('kyoto-pourover', null, 1, false); renderCheckoutSummary();">Add Sample Item ($148)</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = StoreState.cart.map(item => `
+          <div class="cart-item" style="border-color: var(--border-light);">
+            <img src="${item.image}" alt="${item.name}" style="width:64px; height:68px;">
+            <div class="cart-item-details">
+              <div class="cart-item-top">
+                <span class="cart-item-title">${item.name}</span>
+                <strong>${formatPrice(item.price * item.qty)}</strong>
+              </div>
+              <div class="cart-item-variant">${item.variant} • Qty ${item.qty}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, discount, shipping, total } = getCartTotals();
+      const tax = Math.round((subtotal - discount) * 0.08);
+      document.getElementById('coSubtotal').textContent = formatPrice(subtotal);
+      const dRow = document.getElementById('coDiscountRow');
+      if (discount > 0) {
+        dRow.style.display = 'flex';
+        document.getElementById('coDiscount').textContent = `−${formatPrice(discount)}`;
+      } else {
+        dRow.style.display = 'none';
+      }
+      document.getElementById('coShipping').textContent = shipping === 0 ? 'Free' : formatPrice(shipping);
+      document.getElementById('expressCostLabel').textContent = shipping === 0 ? 'Free' : formatPrice(shipping);
+      document.getElementById('coTax').textContent = formatPrice(tax);
+      document.getElementById('coTotal').textContent = formatPrice(total + tax);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutSummary();
+      document.getElementById('checkoutForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('firstName').value.trim() || 'Guest';
+        const email = document.getElementById('email').value.trim();
+        document.getElementById('confirmName').textContent = name;
+        document.getElementById('confirmEmail').textContent = email;
+        document.getElementById('confirmOrderId').textContent = `#AV-${Math.floor(10000 + Math.random() * 89999)}`;
+        StoreState.cart = [];
+        StoreState.promo = '';
+        saveState();
+        updateBadges();
+        document.getElementById('checkoutMain').style.display = 'none';
+        document.getElementById('orderConfirmedBox').style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
